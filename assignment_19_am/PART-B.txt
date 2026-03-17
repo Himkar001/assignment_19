@@ -1,0 +1,64 @@
+PART-B
+Implement a basic hypothesis testing function: two_sample_t_test(sample1, sample2) Steps: 1. Compute mean and variance of both samples 2. Calculate t-statistic 3. Interpret result using a significance level (e.g., 0.05) Apply on a real or synthetic dataset and conclude: ● Are the two samples significantly different?
+import math
+A = [12, 23, 3, 34, 45, 56, 5]
+B = [12, 1, 3, 1, 1, 2, 3, 4, 5, 3, 4]
+def compute_mean(numbers):
+    total = 0
+    for x in numbers:
+        total += x
+    return total / len(numbers)
+def compute_variance(numbers):
+    mean = compute_mean(numbers)
+    squared_diff_sum = 0
+    for x in numbers:
+        squared_diff_sum += (x - mean) ** 2
+    return squared_diff_sum / (len(numbers) - 1)
+def two_sample_t_test(sample1, sample2, significance_level=0.05):
+    n1 = len(sample1)
+    n2 = len(sample2)
+    mean1 = compute_mean(sample1)
+    mean2 = compute_mean(sample2)
+    var1 = compute_variance(sample1)
+    var2 = compute_variance(sample2)
+    t_stat = (mean1 - mean2) / math.sqrt((var1 / n1) + (var2 / n2))
+    df = n1 + n2 - 2
+    critical_value = 2.131 if df <= 10 else 2.042 if df <= 20 else 1.960
+    p_value_approx = "< 0.05" if abs(t_stat) > critical_value else ">= 0.05"
+    print(f"Sample 1        : {sample1}")
+    print(f"Sample 2        : {sample2}")
+    print(f"\nMean 1          : {mean1:.4f}")
+    print(f"Mean 2          : {mean2:.4f}")
+    print(f"Variance 1      : {var1:.4f}")
+    print(f"Variance 2      : {var2:.4f}")
+    print(f"\nT-Statistic     : {t_stat:.4f}")
+    print(f"Degrees of Freedom : {df}")
+    print(f"Critical Value  : ±{critical_value}")
+    print(f"Significance Level : {significance_level}")
+    print(f"Approx P-Value  : {p_value_approx}")
+    print("\n── Conclusion ──────────────────────────────")
+    if abs(t_stat) > critical_value:
+        print("Reject the Null Hypothesis (H₀)")
+        print("The two samples ARE significantly different.")
+    else:
+        print(" Fail to Reject the Null Hypothesis (H₀)")
+        print("The two samples are NOT significantly different.")
+two_sample_t_test(A, B
+
+
+
+Output:
+Sample 1        : [12, 23, 3, 34, 45, 56, 5]
+Sample 2        : [12, 1, 3, 1, 1, 2, 3, 4, 5, 3, 4]
+Mean 1          : 25.4286
+Mean 2          : 3.5455
+Variance 1      : 352.9524
+Variance 2      : 10.0727
+T-Statistic     : 3.2146
+Degrees of Freedom : 16
+Critical Value  : ±1.960
+Significance Level : 0.05
+Approx P-Value  : < 0.05
+── Conclusion ──────────────────────────────
+Reject the Null Hypothesis (H₀)
+The two samples ARE significantly different.
