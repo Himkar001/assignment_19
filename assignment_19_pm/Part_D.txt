@@ -1,0 +1,58 @@
+PART D — AI AUGMENTED TASK
+
+Prompt Given to AI:
+"Explain probability distributions (normal, uniform, binomial) with Python visualizations."
+
+AI Output (Summarized):
+
+Normal Distribution:
+- Bell-shaped curve
+- Mean = median = mode
+
+Uniform Distribution:
+- Equal probability for all values
+
+Binomial Distribution:
+- Discrete distribution
+- Based on n trials and probability p
+
+
+Python Code Used:
+
+import numpy as np
+import matplotlib.pyplot as plt
+from scipy.stats import norm, uniform, binom
+
+# Normal
+x = np.linspace(-3, 3, 100)
+plt.plot(x, norm.pdf(x))
+plt.title("Normal Distribution")
+plt.show()
+
+# Uniform
+x = np.linspace(0, 10, 100)
+plt.plot(x, uniform.pdf(x, 0, 10))
+plt.title("Uniform Distribution")
+plt.show()
+
+# Binomial
+n, p = 10, 0.5
+x = np.arange(0, 11)
+plt.bar(x, binom.pmf(x, n, p))
+plt.title("Binomial Distribution")
+plt.show()
+
+
+Evaluation:
+
+1. Are explanations correct?
+Yes, concepts are correct and standard definitions are used.
+
+2. Are visualizations meaningful?
+Yes:
+- Normal → smooth bell curve
+- Uniform → flat line
+- Binomial → discrete bars
+
+3. Accuracy:
+All graphs correctly represent distributions.

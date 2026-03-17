@@ -1,0 +1,220 @@
+PART-A 
+
+1. SYNTHETIC DATASET FROM NORMAL DISTRIBUTION (size = 1000)
+
+ 
+CODE:
+-----
+import numpy as np
+import matplotlib.pyplot as plt
+import math
+from collections import Counter
+ 
+np.random.seed(42)
+data = np.random.normal(loc=0, scale=1, size=1000)
+ 
+mean     = np.mean(data)
+variance = np.var(data)
+std_dev  = np.std(data)
+ 
+print(f"Mean     : {mean:.4f}")
+print(f"Variance : {variance:.4f}")
+print(f"Std Dev  : {std_dev:.4f}")
+ 
+plt.figure(figsize=(8, 4))
+plt.hist(data, bins=30, color='steelblue', edgecolor='white')
+plt.title("Histogram of Normal Distribution (n=1000)")
+plt.xlabel("Value")
+plt.ylabel("Frequency")
+plt.tight_layout()
+plt.show()
+ 
+OUTPUT:
+
+  Mean     : 0.0193
+  Variance : 0.9579
+  Std Dev  : 0.9787
+ 
+  Observation: Bell-shaped curve centred near 0.
+  Symmetric — mean ~ median ~ mode.
+ 
+  The histogram shows a classic bell curve shape, with most
+  values clustered around 0 and frequency tapering off
+  symmetrically on both sides — consistent with a standard
+  normal distribution (mu=0, sigma=1).
+ 
+
+2. PMF — BINOMIAL DISTRIBUTION (n=10, p=0.5)
+
+ 
+CODE:
+
+def factorial(n):
+    result = 1
+    for i in range(2, n + 1):
+        result *= i
+    return result
+ 
+def binomial_pmf(n, p, k):
+    comb = factorial(n) // (factorial(k) * factorial(n - k))
+    return comb * (p ** k) * ((1 - p) ** (n - k))
+ 
+n_trials  = 10
+p_success = 0.5
+ 
+pmf_values = [binomial_pmf(n_trials, p_success, k) for k in range(n_trials + 1)]
+total_prob = sum(pmf_values)
+ 
+for k, prob in enumerate(pmf_values):
+    print(f"P(X={k:2d}) = {prob:.6f}")
+print(f"\nTotal Probability = {total_prob:.6f}")
+print(f"Sums to 1: {round(total_prob, 6) == 1.0}")
+ 
+OUTPUT:
+
+  P(X= 0) = 0.000977
+  P(X= 1) = 0.009766
+  P(X= 2) = 0.043945
+  P(X= 3) = 0.117188
+  P(X= 4) = 0.205078
+  P(X= 5) = 0.246094   <-- peak (most likely outcome)
+  P(X= 6) = 0.205078
+  P(X= 7) = 0.117188
+  P(X= 8) = 0.043945
+  P(X= 9) = 0.009766
+  P(X=10) = 0.000977
+ 
+  Total Probability = 1.000000
+  Sums to 1        : True
+ 
+  Verification: Total probability sums to exactly 1.0,
+  confirming the PMF is correctly implemented.
+  The distribution is symmetric around k=5 because p=0.5.
+
+3. PDF — NORMAL DISTRIBUTION (Manual, without built-ins)
+
+ 
+CODE:
+
+def normal_pdf(x, mu=0, sigma=1):
+    coefficient = 1 / (sigma * math.sqrt(2 * math.pi))
+    exponent    = math.exp(-0.5 * ((x - mu) / sigma) ** 2)
+    return coefficient * exponent
+ 
+x_values   = [i / 10 for i in range(-40, 41)]
+pdf_values = [normal_pdf(x) for x in x_values]
+ 
+print(f"PDF at x= 0 : {normal_pdf(0):.6f}")
+print(f"PDF at x= 1 : {normal_pdf(1):.6f}")
+print(f"PDF at x=-1 : {normal_pdf(-1):.6f}")
+ 
+OUTPUT:
+
+  PDF at x= 0  : 0.398942
+  PDF at x= 1  : 0.241971
+  PDF at x=-1  : 0.241971
+ 
+  Formula used:
+    f(x) = (1 / sigma * sqrt(2*pi)) * exp(-0.5 * ((x - mu) / sigma)^2)
+ 
+  The peak value at x=0 is 0.3989 = 1/sqrt(2*pi), which matches
+  the theoretical maximum of the standard normal PDF.
+  Values at x=1 and x=-1 are equal, confirming symmetry.
+  The PDF curve is smooth and bell-shaped.
+ 
+
+4. DESCRIPTIVE STATISTICS — Mean, Median, Mode, Skewness
+
+CODE:
+
+dataset = [5, 7, 8, 8, 9, 10, 10, 10, 12, 15, 18, 25]
+ 
+def compute_mean(d):
+    return sum(d) / len(d)
+ 
+def compute_median(d):
+    s = sorted(d)
+    n = len(s)
+    mid = n // 2
+    return (s[mid - 1] + s[mid]) / 2 if n % 2 == 0 else s[mid]
+ 
+def compute_mode(d):
+    counts = Counter(d)
+    max_count = max(counts.values())
+    return [k for k, v in counts.items() if v == max_count]
+ 
+def compute_skewness(d):
+    n   = len(d)
+    mu  = compute_mean(d)
+    std = math.sqrt(sum((x - mu) ** 2 for x in d) / n)
+    return (sum((x - mu) ** 3 for x in d) / n) / (std ** 3)
+ 
+mean     = compute_mean(dataset)
+median   = compute_median(dataset)
+mode     = compute_mode(dataset)
+skewness = compute_skewness(dataset)
+ 
+print(f"Dataset  : {dataset}")
+print(f"Mean     : {mean:.4f}")
+print(f"Median   : {median:.4f}")
+print(f"Mode     : {mode}")
+print(f"Skewness : {skewness:.4f}")
+ 
+OUTPUT:
+
+  Dataset  : [5, 7, 8, 8, 9, 10, 10, 10, 12, 15, 18, 25]
+  Mean     : 11.4167
+  Median   : 10.0000
+  Mode     : [10]
+  Skewness : 1.3360
+ 
+  Interpretation:
+  Skewness = 1.336 (> 0.5) --> RIGHT (positive) skew
+  The tail stretches toward higher values (e.g., 25).
+  Mean (11.42) > Median (10.0) > Mode (10)
+  This confirms a right-skewed distribution where a few
+  large values pull the mean upward.
+ 
+
+5. COIN TOSS SIMULATION (1000 tosses)
+
+CODE:
+
+np.random.seed(0)
+tosses           = np.random.randint(0, 2, size=1000)
+heads_count      = np.sum(tosses)
+estimated_prob   = heads_count / 1000
+theoretical_prob = 0.5
+ 
+print(f"Heads Count          : {heads_count}")
+print(f"Tails Count          : {1000 - heads_count}")
+print(f"Estimated P(Heads)   : {estimated_prob:.4f}")
+print(f"Theoretical P(Heads) : {theoretical_prob:.4f}")
+print(f"Difference           : {abs(estimated_prob - theoretical_prob):.4f}")
+ 
+OUTPUT:
+  Heads Count          : 504
+  Tails Count          : 496
+  Estimated P(Heads)   : 0.5040
+  Theoretical P(Heads) : 0.5000
+  Difference           : 0.0040
+ 
+  Conclusion:
+  The estimated probability of heads (0.504) is extremely
+  close to the theoretical probability (0.5).
+  The difference is only 0.004 (0.4%), which is negligible.
+ 
+  This confirms the Law of Large Numbers:
+  As the number of trials increases, the experimental
+  probability converges to the theoretical probability.
+  With n=1000 tosses, results are very close to 50/50.
+
+SUMMARY TABLE
+
+  Task  What was done                         Key Result
+
+  1     Normal dist. dataset (n=1000)         Mean~0, Std~1
+  2     Binomial PMF (n=10, p=0.5)            Total prob = 1.0
+  3     Normal PDF manual implementation      Peak = 0.3989 at x=0
+  4     Mean, Median, Mode, Skewness          Right skew (1.336)
+  5     Coin toss simulation (1000 times)     P(H)=0.504 ~ 0.5

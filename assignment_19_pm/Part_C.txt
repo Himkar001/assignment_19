@@ -1,0 +1,46 @@
+PART C — INTERVIEW READY
+
+Q1 — Difference between PMF and PDF
+
+PMF (Probability Mass Function):
+- Used for DISCRETE random variables
+- Gives probability that X = x
+- Example: P(X = 2) = 0.3
+
+PDF (Probability Density Function):
+- Used for CONTINUOUS random variables
+- Gives density, not exact probability
+- Probability is computed over interval:
+  P(a < X < b) = ∫ f(x) dx
+
+Key Difference:
+PMF → discrete values
+PDF → continuous values
+
+
+Q2 — Coding: Relative Frequency Probability
+
+Code:
+def probability_from_frequency(data, event):
+    total = len(data)
+    count = data.count(event)
+    return count / total
+
+# Example
+data = [1,2,2,3,3,3,4]
+print(probability_from_frequency(data, 3))
+
+Output:
+0.42857142857142855
+
+
+Q3 — Central Limit Theorem (CLT)
+
+CLT states:
+For a large sample size, the sampling distribution of the mean becomes approximately NORMAL, regardless of original distribution.
+
+Why important in ML:
+- Allows assumption of normality
+- Helps in hypothesis testing
+- Used in confidence intervals
+- Works behind many algorithms (regression, inference)

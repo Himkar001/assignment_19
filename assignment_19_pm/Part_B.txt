@@ -1,0 +1,71 @@
+PART B — STRETCH PROBLEM
+
+1. Generate Samples from Distributions
+
+Python Code:
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Generate samples
+normal_data = np.random.normal(loc=0, scale=1, size=1000)
+uniform_data = np.random.uniform(low=-3, high=3, size=1000)
+
+print("Normal Mean:", np.mean(normal_data))
+print("Uniform Mean:", np.mean(uniform_data))
+
+
+2. Plot Distributions
+
+# Normal Distribution
+plt.hist(normal_data, bins=30)
+plt.title("Normal Distribution")
+plt.show()
+
+# Uniform Distribution
+plt.hist(uniform_data, bins=30)
+plt.title("Uniform Distribution")
+plt.show()
+
+
+Expected Output:
+
+- Normal distribution:
+  Bell-shaped histogram centered around 0
+
+- Uniform distribution:
+  Flat histogram across range (-3 to 3)
+
+
+3. Comparison
+
+Shape:
+- Normal → Bell-shaped curve
+- Uniform → Flat / rectangular
+
+Spread:
+- Normal → Most values near mean, few at extremes
+- Uniform → Values evenly spread across range
+
+Central Tendency:
+- Normal → Mean = Median = Mode
+- Uniform → Mean is center of interval
+
+
+4. Real-world Use Cases
+
+Normal Distribution:
+- Heights of people
+- Measurement errors
+- Exam scores
+- Natural phenomena
+
+Uniform Distribution:
+- Random number generation
+- Equal probability events (dice, cards)
+- Simulations where all outcomes equally likely
+
+
+Conclusion:
+Normal is used when data clusters around a mean.
+Uniform is used when all outcomes are equally likely.
